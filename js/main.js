@@ -74,7 +74,7 @@ function armarTexto() {
   const mensaje = campoMensaje.value.trim();
 
   let texto = "¡Hola, Codara! Soy " + nombre + ".";
-  if (negocio) texto += "\nMi negocio: " + negocio;
+  if (negocio) texto += "\nNegocio o institución: " + negocio;
   texto += "\n\n" + mensaje;
   return texto;
 }

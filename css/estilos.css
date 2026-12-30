@@ -548,6 +548,9 @@ h3 {
     padding-top: 0;
   }
 
+  /* Ajustado al ancho de su columna, para que el título entre en dos renglones */
+  .inicio h1 { font-size: min(0.5rem + 4.4vw, 4rem); }
+
   .escena { padding-block: 32px 88px; }
 
   /* La gema llega hasta el borde derecho de la pantalla */
