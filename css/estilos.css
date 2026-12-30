@@ -1,0 +1,1136 @@
+/* ==========================================================
+   CODARA - Estilos
+
+   Orden del archivo:
+    1. Variables (colores, letras, medidas)
+    2. Base
+    3. Piezas que se repiten (botón, íconos, títulos)
+    4. Menú fijo
+    5. Inicio e ilustración del celular
+    6. Servicios
+    7. Cómo trabajamos
+    8. Trabajos
+    9. Preguntas frecuentes
+   10. Contacto
+   11. Pie
+   12. Animaciones
+
+   Primero están los estilos de celular. Los cambios para pantallas
+   más grandes van en los @media (min-width) de cada parte.
+   ========================================================== */
+
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --texto: #3A1D5C;
+  --violeta: #7C45E0;
+  --rosa: #FF5CA8;
+  --lila: #A766F5;
+  --fondo-claro: #FBEFFD;
+  --blanco: #FFFFFF;
+
+  --letra-titulo: "Syncopate", "Arial Black", sans-serif;
+  --letra-texto: "Red Hat Display", "Segoe UI", sans-serif;
+
+  --alto-menu: 72px;
+  --corte: 40px;            /* tamaño de las esquinas cortadas */
+  --espacio-seccion: 72px;  /* aire arriba y abajo de cada sección */
+}
+
+@media (min-width: 960px) {
+  :root {
+    --corte: 72px;
+    --espacio-seccion: 112px;
+  }
+}
+
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--alto-menu); /* para que el menú no tape los títulos */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--texto);
+  font-family: var(--letra-texto);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+/* Marco que se ve al navegar con la tecla Tab */
+:focus-visible {
+  outline: 3px solid var(--violeta);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+
+/* ---------- 3. Piezas que se repiten ---------- */
+.contenedor {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 700px) {
+  .contenedor { padding-inline: 40px; }
+}
+
+.seccion {
+  padding-block: var(--espacio-seccion);
+}
+
+.seccion--clara {
+  background: var(--fondo-claro);
+}
+
+h1, h2 {
+  font-family: var(--letra-titulo);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin-bottom: 40px;
+  font-size: clamp(1.5rem, 0.9rem + 2.6vw, 2.75rem);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.icono {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* Botón con dos esquinas cortadas a 45°, como las puntas del logo.
+   El corte se hace con el fondo y no con clip-path, porque clip-path
+   taparía el marco que aparece al usar el teclado. */
+.boton {
+  --color-boton: var(--violeta);
+  --corte-boton: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 28px;
+  border: 0;
+  background:
+    linear-gradient(135deg, transparent var(--corte-boton), var(--color-boton) calc(var(--corte-boton) + 0.5px)) left / 51% 100% no-repeat,
+    linear-gradient(-45deg, transparent var(--corte-boton), var(--color-boton) calc(var(--corte-boton) + 0.5px)) right / 51% 100% no-repeat;
+  color: var(--blanco);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.boton:hover {
+  --color-boton: var(--texto);
+  transform: translateY(-2px);
+}
+
+.boton:active {
+  transform: none;
+}
+
+.boton--chico {
+  --corte-boton: 9px;
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 1rem;
+}
+
+/* Link oculto que aparece al apretar Tab, para saltear el menú */
+.saltar {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 12px 20px;
+  background: var(--texto);
+  color: var(--blanco);
+  font-weight: 800;
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+
+/* ---------- 4. Menú fijo ---------- */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--blanco);
+}
+
+.cabecera__fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--alto-menu);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Celulares angostos: achicamos la barra para que entre todo */
+@media (max-width: 400px) {
+  .cabecera__fila { gap: 8px; }
+  .cabecera .marca { gap: 6px; font-size: 1.125rem; }
+  .cabecera .boton { padding-inline: 12px; gap: 6px; }
+}
+
+@media (max-width: 345px) {
+  .cabecera .boton .icono { display: none; }
+}
+
+.marca img {
+  width: 44px;
+}
+
+.menu__lista a {
+  display: block;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu__lista a:hover {
+  color: var(--violeta);
+}
+
+.hamburguesa {
+  display: none; /* sin JavaScript no serviría: la muestra la clase .con-js */
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  padding: 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hamburguesa span {
+  display: block;
+  height: 3px;
+  margin-block: 4px;
+  background: var(--texto);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Las tres rayitas se convierten en una cruz */
+.hamburguesa[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburguesa[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.hamburguesa[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Celular y tablet: el menú se despliega debajo de la barra */
+@media (max-width: 959px) {
+  .con-js .hamburguesa { display: block; }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--alto-menu));
+    overflow-y: auto;
+    background: var(--blanco);
+    border-top: 2px solid var(--fondo-claro);
+    box-shadow: 0 16px 24px rgb(58 29 92 / 0.15);
+  }
+
+  .con-js .menu:not(.menu--abierto) { display: none; }
+
+  /* Sin JavaScript el menú queda a la vista, en su lugar */
+  html:not(.con-js) .cabecera__fila { flex-wrap: wrap; }
+  html:not(.con-js) .menu { position: static; order: 1; width: 100%; box-shadow: none; }
+
+  .menu__lista { padding: 8px 20px 20px; }
+
+  .menu__lista a {
+    padding: 14px 0;
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 959px) {
+  .menu__lista { padding-inline: 40px; }
+}
+
+@media (min-width: 960px) {
+  .cabecera__fila { gap: 32px; }
+
+  .menu__lista {
+    display: flex;
+    gap: 32px;
+  }
+
+  .menu__lista a { padding-block: 10px; }
+}
+
+
+/* ---------- 5. Inicio ---------- */
+.inicio {
+  overflow: hidden; /* la gema se sale por el borde derecho */
+  background: var(--fondo-claro);
+}
+
+.inicio__fila {
+  display: grid;
+  gap: 48px;
+  padding-top: 48px;
+}
+
+.inicio h1 {
+  font-size: clamp(2rem, 1.1rem + 4vw, 4rem);
+  line-height: 1.12;
+}
+
+.inicio__texto p {
+  max-width: 30ch;
+  margin-block: 24px 32px;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  line-height: 1.45;
+}
+
+/* Contenedor de la ilustración */
+.escena {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-block: 40px 104px; /* abajo queda lugar para el mensaje */
+}
+
+/* Gema de fondo: cuatro polígonos que se juntan en un punto central */
+.gema {
+  position: absolute;
+  inset: 0 -20px;
+}
+
+.gema__cara {
+  position: absolute;
+  inset: 0;
+}
+
+.gema__cara--arriba {
+  background: linear-gradient(90deg, #FF8CC0, var(--rosa));
+  clip-path: polygon(26% 0, 100% 0, 100% 46%, 56% 50%);
+}
+
+.gema__cara--izquierda {
+  background: linear-gradient(200deg, #F06BC8, #B45CF0);
+  clip-path: polygon(26% 0, 56.3% 50.3%, 0 64%, 0 24%);
+}
+
+.gema__cara--abajo-izquierda {
+  background: linear-gradient(135deg, var(--violeta), var(--lila));
+  clip-path: polygon(0 63.8%, 56% 50%, 26.3% 100%, 0 78%);
+}
+
+.gema__cara--abajo {
+  background: linear-gradient(90deg, var(--lila), #D3A2FF);
+  clip-path: polygon(26% 100%, 55.8% 49.8%, 100% 45.8%, 100% 100%);
+}
+
+/* El celular */
+.celular {
+  position: relative;
+  width: 260px;
+  padding: 10px;
+  border-radius: 34px;
+  background: var(--texto);
+  box-shadow: 0 24px 48px rgb(58 29 92 / 0.35);
+}
+
+.pantalla {
+  display: grid;
+  gap: 12px;
+  overflow: hidden;
+  padding: 16px 14px;
+  border-radius: 25px;
+  background: var(--blanco);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.pantalla b { font-weight: 800; }
+
+.pantalla__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1rem;
+}
+
+.pantalla__menu {
+  width: 18px;
+  height: 12px;
+  border-block: 2px solid var(--texto);
+  background: linear-gradient(var(--texto), var(--texto)) center / 100% 2px no-repeat;
+}
+
+/* Dibujo del local: toldo rayado, vidriera y puerta */
+.local {
+  padding: 16px 18px 0;
+  background: var(--fondo-claro);
+}
+
+.local__toldo {
+  position: relative;
+  z-index: 1;
+  height: 34px;
+  margin-inline: -8px;
+  background: repeating-linear-gradient(90deg, var(--rosa) 0 12.5%, var(--blanco) 12.5% 25%);
+  /* Borde de abajo en zigzag, un pico por cada raya */
+  clip-path: polygon(
+    0 0, 100% 0, 100% 70%,
+    93.75% 100%, 87.5% 70%, 81.25% 100%, 75% 70%,
+    68.75% 100%, 62.5% 70%, 56.25% 100%, 50% 70%,
+    43.75% 100%, 37.5% 70%, 31.25% 100%, 25% 70%,
+    18.75% 100%, 12.5% 70%, 6.25% 100%, 0 70%
+  );
+}
+
+.local__frente {
+  display: flex;
+  gap: 12px;
+  height: 76px;
+  margin-top: -10px;
+  padding: 20px 12px 0;
+  background: var(--lila);
+}
+
+.local__vidriera {
+  flex: 1;
+  height: 38px;
+  background: linear-gradient(135deg, var(--blanco) 45%, var(--fondo-claro) 45% 60%, var(--blanco) 60%);
+}
+
+.local__puerta {
+  width: 34px;
+  background: var(--texto);
+}
+
+/* Productos: tres cuadritos con formas simples */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.producto {
+  display: grid;
+  place-items: center;
+  height: 62px;
+  background: var(--fondo-claro);
+}
+
+.producto::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+}
+
+.producto--uno::before {
+  background: var(--rosa);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 100%, 0 100%, 0 30%);
+}
+
+.producto--dos::before {
+  background: var(--violeta);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.producto--tres::before {
+  background: var(--lila);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+.pantalla__dato {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pantalla__dato span { color: var(--violeta); }
+
+.pantalla__boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  background: var(--violeta);
+  color: var(--blanco);
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+/* Mensaje del cliente que aparece al costado del celular */
+.mensaje {
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  width: 190px;
+  padding: 14px 16px 22px;
+  background: var(--blanco);
+  color: var(--texto);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - 14px) calc(100% - 10px), 0 calc(100% - 10px));
+}
+
+@media (min-width: 700px) {
+  .gema { inset: 0 -40px 0 20%; }
+  .mensaje { right: 12%; }
+}
+
+@media (min-width: 960px) {
+  .inicio__fila {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding-top: 0;
+  }
+
+  .escena { padding-block: 48px 104px; }
+
+  /* La gema llega hasta el borde derecho de la pantalla */
+  .gema {
+    inset: 0 auto 0 0;
+    width: calc(100% + max(40px, (100vw - 1200px) / 2 + 40px));
+  }
+
+  .celular { width: 280px; }
+  .mensaje { right: 0; }
+}
+
+
+/* ---------- 6. Servicios ---------- */
+.servicios {
+  display: grid;
+  gap: 20px;
+}
+
+.servicio {
+  padding: 40px 24px;
+}
+
+/* Cada panel tiene cortada una esquina distinta, y quedan enfrentadas */
+.servicio--claro {
+  background: var(--fondo-claro);
+  clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
+}
+
+.servicio--oscuro {
+  background: var(--texto);
+  color: var(--blanco);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--corte) 100%, 0 calc(100% - var(--corte)));
+  padding-bottom: calc(24px + var(--corte));
+}
+
+.servicio h3 {
+  padding-right: 24px;
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.servicio__bajada {
+  max-width: 34ch;
+  text-wrap: balance;
+  margin-block: 12px 32px;
+}
+
+.lista {
+  display: grid;
+  gap: 20px;
+}
+
+.lista li {
+  position: relative;
+  padding-left: 32px;
+  line-height: 1.45;
+}
+
+.lista strong {
+  display: block;
+  font-weight: 800;
+}
+
+/* Viñeta con la forma de las puntas del logo */
+.lista li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 20px;
+  height: 11px;
+  background: var(--violeta);
+  clip-path: polygon(0 0, 100% 0, 45% 100%, 0 100%);
+}
+
+.servicio--oscuro .lista li::before {
+  background: var(--rosa);
+}
+
+@media (min-width: 700px) {
+  .servicio { padding: 48px 48px; }
+}
+
+@media (min-width: 960px) {
+  .servicios { grid-template-columns: 1fr 1fr; }
+  .servicio { padding: 64px 56px 88px; }
+  .servicio--oscuro { padding-bottom: 88px; }
+}
+
+
+/* Botón "Consultar": queda abajo de todo, a la misma altura en los dos paneles */
+.servicio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.servicio .lista { margin-bottom: 32px; }
+.servicio .boton { margin-top: auto; }
+
+/* Sobre el panel oscuro el botón va en rosa, para que se destaque */
+.servicio--oscuro .boton {
+  --color-boton: var(--rosa);
+  color: var(--texto);
+}
+
+.servicio--oscuro .boton:hover { --color-boton: var(--blanco); }
+.servicio--oscuro .boton:focus-visible { outline-color: var(--blanco); }
+
+
+/* ---------- 7. Cómo trabajamos ---------- */
+/* En celular la cinta de números baja; en computadora va hacia la derecha */
+.paso {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 20px;
+}
+
+.paso__numero {
+  display: grid;
+  place-items: center;
+  margin-bottom: -12px; /* encastra con el número siguiente */
+  background: var(--color-paso);
+  color: var(--color-numero);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  clip-path: polygon(0 0, 50% 18px, 100% 0, 100% calc(100% - 18px), 50% 100%, 0 calc(100% - 18px));
+}
+
+.paso:nth-child(1) { --color-paso: var(--rosa);    --color-numero: var(--texto); }
+.paso:nth-child(2) { --color-paso: var(--lila);    --color-numero: var(--texto); }
+.paso:nth-child(3) { --color-paso: var(--violeta); --color-numero: var(--blanco); }
+.paso:nth-child(4) { --color-paso: var(--texto);   --color-numero: var(--blanco); }
+
+/* El primero arranca recto */
+.paso:first-child .paso__numero {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 50% 100%, 0 calc(100% - 18px));
+}
+
+.paso__texto { padding-block: 16px 36px; }
+.paso__texto p { max-width: 48ch; margin-top: 8px; }
+
+@media (min-width: 960px) {
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .paso {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 28px;
+  }
+
+  .paso__numero {
+    height: 88px;
+    margin: 0 -22px 0 0;
+    font-size: 2.25rem;
+    clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%, 30px 50%);
+  }
+
+  .paso:first-child .paso__numero {
+    clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%);
+  }
+
+  .paso:last-child .paso__numero { margin-right: 0; }
+
+  .paso__texto { padding: 0 28px 0 0; }
+}
+
+
+/* ---------- 8. Trabajos ---------- */
+.trabajo {
+  display: grid;
+  gap: 32px;
+  padding: 32px 16px calc(24px + var(--corte));
+  background: var(--fondo-claro);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%, 0 100%);
+}
+
+.trabajo__texto h3 {
+  margin-bottom: 12px;
+  font-size: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.trabajo__ayuda {
+  margin-top: 16px;
+  color: var(--violeta);
+  font-weight: 600;
+}
+
+/* Captura de computadora y de celular. En celular van una debajo de la otra */
+.trabajo__principal {
+  display: grid;
+  gap: 32px;
+}
+
+/* Marco de navegador */
+.navegador {
+  display: block;
+  border: 3px solid var(--texto);
+  background: var(--texto);
+  box-shadow: 0 12px 28px rgb(58 29 92 / 0.2);
+  cursor: zoom-in;
+}
+
+.navegador__barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding-inline: 10px;
+}
+
+/* Los tres botoncitos, con forma de rombo */
+.navegador__barra i {
+  width: 10px;
+  height: 10px;
+  background: var(--color-punto);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.navegador__barra i:nth-child(1) { --color-punto: var(--rosa); }
+.navegador__barra i:nth-child(2) { --color-punto: var(--lila); }
+.navegador__barra i:nth-child(3) { --color-punto: var(--blanco); }
+
+.navegador img { width: 100%; }
+
+/* Marco de teléfono */
+.telefono {
+  display: block;
+  width: 62%;
+  max-width: 240px;
+  margin-inline: auto;
+  padding: 7px;
+  border-radius: 24px;
+  background: var(--texto);
+  box-shadow: 0 16px 32px rgb(58 29 92 / 0.35);
+  cursor: zoom-in;
+}
+
+.telefono img {
+  width: 100%;
+  border-radius: 17px;
+}
+
+/* Visor: la captura en grande sobre fondo oscuro */
+.visor {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(58 29 92 / 0.96);
+}
+
+.visor__marco {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 72px 16px 16px;
+  overflow: auto;
+}
+
+.visor__imagen {
+  margin: auto;
+  max-height: calc(100vh - 88px);
+  width: auto;
+}
+
+.visor__cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: var(--blanco);
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.visor__cerrar:focus-visible { outline-color: var(--rosa); }
+
+/* Con el visor abierto, la página de atrás no se mueve */
+.sin-scroll { overflow: hidden; }
+
+/* En celular, las capturas apaisadas se ven más grandes que la pantalla
+   y se recorren deslizando el dedo hacia los costados */
+@media (max-width: 699px) and (orientation: portrait) {
+  .visor__imagen--apaisada {
+    max-width: none;
+    width: 760px;
+  }
+}
+
+@media (min-width: 700px) {
+  .trabajo { padding: 48px 40px calc(24px + var(--corte)); }
+
+  /* El teléfono se superpone a la esquina del navegador */
+  .trabajo__principal {
+    display: block;
+    position: relative;
+    padding: 0 7% 56px 0;
+  }
+
+  .telefono {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 23%;
+  }
+}
+
+@media (min-width: 960px) {
+  .trabajo {
+    grid-template-columns: 1.7fr 1fr;
+    gap: 48px;
+    padding: 56px 48px 72px;
+  }
+
+  .trabajo__principal,
+  .trabajo__productos {
+    grid-column: 1;
+  }
+
+  .trabajo__productos { margin-right: 7%; }
+
+  /* El texto acompaña al costado mientras se recorren las capturas */
+  .trabajo__texto {
+    position: sticky;
+    top: calc(var(--alto-menu) + 32px);
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+}
+
+
+/* ---------- 9. Preguntas frecuentes ---------- */
+.preguntas details {
+  border-bottom: 2px solid rgb(124 69 224 / 0.25);
+}
+
+.preguntas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 20px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+
+.preguntas summary::-webkit-details-marker { display: none; }
+
+.preguntas summary:hover { color: var(--violeta); }
+
+/* Flechita: mira hacia abajo y se da vuelta al abrir */
+.preguntas summary::after {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin: -6px 6px 0 0;
+  border: solid var(--violeta);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+}
+
+.preguntas details[open] summary::after {
+  transform: translateY(6px) rotate(225deg);
+}
+
+.preguntas details p {
+  max-width: 60ch;
+  padding-bottom: 24px;
+}
+
+@media (min-width: 960px) {
+  .preguntas {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 56px;
+  }
+
+  .preguntas h2 { font-size: 2.25rem; }
+  .preguntas__lista { margin-top: -20px; }
+}
+
+
+/* ---------- 10. Contacto ---------- */
+.contacto {
+  padding-block: var(--espacio-seccion);
+  background: var(--violeta);
+}
+
+.contacto__panel {
+  display: grid;
+  gap: 32px;
+  padding: 40px 20px calc(24px + var(--corte));
+  background: var(--blanco);
+  clip-path: polygon(
+    var(--corte) 0, 100% 0,
+    100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%,
+    0 100%, 0 var(--corte)
+  );
+}
+
+.contacto__texto img {
+  width: 180px;
+  margin-bottom: 32px;
+}
+
+.contacto__texto h2 { margin-bottom: 16px; }
+
+.formulario {
+  display: grid;
+  gap: 20px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.campo label span { font-weight: 500; }
+
+.campo input,
+.campo textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--violeta);
+  border-radius: 0;
+  background: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo textarea { resize: vertical; }
+
+.campo input:focus-visible,
+.campo textarea:focus-visible { outline-offset: 0; }
+
+.campo [aria-invalid="true"] {
+  border-color: var(--texto);
+  background: var(--fondo-claro);
+}
+
+.campo__error {
+  margin-top: 6px;
+  padding-left: 12px;
+  border-left: 4px solid var(--rosa);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.formulario__nota { font-size: 1rem; }
+
+@media (min-width: 700px) {
+  .contacto__panel { padding: 56px 48px 64px; }
+  .formulario .boton { justify-self: start; }
+}
+
+@media (min-width: 960px) {
+  .contacto__panel {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 72px;
+    padding: 80px 72px;
+  }
+
+  .contacto__texto img {
+    width: 240px;
+    margin-bottom: 48px;
+  }
+}
+
+
+/* ---------- 11. Pie ---------- */
+.pie { padding-block: 40px; }
+
+.pie__fila {
+  display: grid;
+  gap: 24px;
+}
+
+.pie__marca {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  line-height: 1.45;
+}
+
+.pie__redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.pie__redes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.pie__redes a:hover { color: var(--violeta); }
+
+@media (min-width: 700px) {
+  .pie__fila {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+
+/* ---------- 12. Animaciones ---------- */
+/* Solo se activan si la persona NO pidió reducir el movimiento */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* La página se arma sola dentro del celular, pieza por pieza */
+  .pieza { animation: aparecer 0.5s ease-out both; }
+  .pieza:nth-child(1) { animation-delay: 0.2s; }
+  .pieza:nth-child(2) { animation-delay: 0.4s; }
+  .pieza:nth-child(3) { animation-delay: 0.6s; }
+  .pieza:nth-child(4) { animation-delay: 0.75s; }
+  .pieza:nth-child(5) { animation-delay: 0.9s; }
+  .pieza:nth-child(6) { animation-delay: 1.05s; }
+  .pieza:nth-child(7) { animation-delay: 1.2s; }
+
+  /* Y al final llega el mensaje del cliente */
+  .mensaje { animation: aparecer 0.5s ease-out 1.9s both; }
+
+  /* Los pasos entran en orden al llegar a la sección.
+     js/main.js pone "por-animar" y la saca cuando se ven */
+  .paso {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition-delay: calc(var(--orden, 0) * 0.12s);
+  }
+
+  .paso:nth-child(2) { --orden: 1; }
+  .paso:nth-child(3) { --orden: 2; }
+  .paso:nth-child(4) { --orden: 3; }
+
+  .por-animar .paso {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .boton:hover { transform: none; }
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Codara | Páginas web y sistemas a medida en San Vicente y Rafaela</title>
+  <meta name="description" content="Hacemos páginas web y sistemas a medida para comercios y emprendimientos de San Vicente, Rafaela y zona. Escribinos por WhatsApp y contanos tu idea.">
+  <meta name="theme-color" content="#FBEFFD">
+
+  <!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook).
+       AL PUBLICAR: og:image necesita la dirección completa para funcionar.
+       Ejemplo: https://tu-dominio.com.ar/imagenes/codara-rosa-gema-perfil.png
+       Sumá también: <meta property="og:url" content="https://tu-dominio.com.ar/"> -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Codara">
+  <meta property="og:title" content="Codara: tu negocio en internet">
+  <meta property="og:description" content="Hacemos páginas web y sistemas a medida en San Vicente, Rafaela y zona.">
+  <meta property="og:image" content="imagenes/codara-rosa-gema-perfil.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Logo de Codara: una C rosa y violeta con forma de gema">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="imagenes/favicon.svg" type="image/svg+xml">
+
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;800&family=Syncopate:wght@700&display=swap">
+
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Íconos reutilizables. Se usan con <svg class="icono"><use href="#nombre"></use></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="icono-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </symbol>
+    <symbol id="icono-instagram" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+        <circle cx="12" cy="12" r="4.5"/>
+      </g>
+      <circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <!-- ========== 1. MENÚ FIJO ========== -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="marca" href="#inicio" aria-label="Codara, ir al inicio">
+        <img src="imagenes/codara-icono.svg" alt="" width="48" height="40">
+        <span>Codara</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Menú principal">
+        <ul class="menu__lista">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
+          <li><a href="#trabajos">Trabajos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <a class="boton boton--chico" href="https://wa.me/5493492668490" target="_blank" rel="noopener">
+        <svg class="icono" aria-hidden="true"><use href="#icono-whatsapp"></use></svg>
+        WhatsApp
+      </a>
+
+      <!-- Solo se ve en celular y tablet. Lo maneja js/main.js -->
+      <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+
+    <!-- ========== 2. INICIO ========== -->
+    <section class="inicio" id="inicio">
+      <div class="contenedor inicio__fila">
+        <div class="inicio__texto">
+          <h1>Tu negocio en internet</h1>
+          <p>Hacemos páginas web y sistemas a medida en San Vicente, Rafaela y zona.</p>
+          <a class="boton" href="https://wa.me/5493492668490" target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#icono-whatsapp"></use></svg>
+            Escribinos por WhatsApp
+          </a>
+        </div>
+
+        <!-- Ilustración hecha con HTML y CSS. Los lectores de pantalla leen solo el aria-label -->
+        <div class="escena" role="img" aria-label="Ilustración: la página web de un comercio dentro de un celular, con un cliente que escribe por WhatsApp">
+          <!-- Gema de fondo: cuatro caras de color -->
+          <div class="gema" aria-hidden="true">
+            <i class="gema__cara gema__cara--arriba"></i>
+            <i class="gema__cara gema__cara--izquierda"></i>
+            <i class="gema__cara gema__cara--abajo-izquierda"></i>
+            <i class="gema__cara gema__cara--abajo"></i>
+          </div>
+
+          <div class="celular" aria-hidden="true">
+            <div class="pantalla">
+              <div class="pantalla__barra pieza">
+                <b>Tu negocio</b>
+                <span class="pantalla__menu"></span>
+              </div>
+              <div class="local pieza">
+                <div class="local__toldo"></div>
+                <div class="local__frente">
+                  <span class="local__vidriera"></span>
+                  <span class="local__puerta"></span>
+                </div>
+              </div>
+              <b class="pantalla__titulo pieza">Nuestros productos</b>
+              <div class="productos pieza">
+                <span class="producto producto--uno"></span>
+                <span class="producto producto--dos"></span>
+                <span class="producto producto--tres"></span>
+              </div>
+              <div class="pantalla__dato pieza">
+                <b>Horarios</b><span>Hoy abierto</span>
+              </div>
+              <div class="pantalla__dato pieza">
+                <b>Dónde estamos</b><span>Ver mapa</span>
+              </div>
+              <div class="pantalla__boton pieza">
+                <svg class="icono"><use href="#icono-whatsapp"></use></svg>
+                Escribinos
+              </div>
+            </div>
+          </div>
+
+          <div class="mensaje" aria-hidden="true">¡Hola! Vi tu página y quería hacerte una consulta</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. SERVICIOS ========== -->
+    <section class="seccion" id="servicios">
+      <div class="contenedor">
+        <h2>Servicios</h2>
+        <div class="servicios">
+
+          <article class="servicio servicio--claro">
+            <h3>Páginas web</h3>
+            <p class="servicio__bajada">Para que te encuentren, vean lo que hacés y te escriban.</p>
+            <ul class="lista">
+              <li><strong>Productos o servicios</strong> Mostrá todo lo que ofrecés, bien ordenado.</li>
+              <li><strong>Fotos de tus trabajos</strong> Que vean cómo trabajás antes de consultarte.</li>
+              <li><strong>Horarios y ubicación</strong> Cuándo abrís y cómo llegar.</li>
+              <li><strong>Botón directo a WhatsApp</strong> Te escriben con un toque, sin agendarte.</li>
+            </ul>
+            <a class="boton" href="https://wa.me/5493492668490?text=Hola%20Codara%2C%20quiero%20consultar%20por%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener" aria-label="Consultar por páginas web">
+              <svg class="icono" aria-hidden="true"><use href="#icono-whatsapp"></use></svg>
+              Consultar
+            </a>
+          </article>
+
+          <article class="servicio servicio--oscuro">
+            <h3>Sistemas a medida</h3>
+            <p class="servicio__bajada">Un programa pensado para tu forma de trabajar, en lugar del cuaderno y las planillas.</p>
+            <ul class="lista">
+              <li><strong>Stock</strong> Qué tenés y qué te está faltando.</li>
+              <li><strong>Ventas</strong> Lo que vendiste, anotado y fácil de revisar.</li>
+              <li><strong>Pedidos</strong> Qué te encargaron y qué falta entregar.</li>
+              <li><strong>Clientes</strong> Sus datos y sus compras, en un mismo lugar.</li>
+            </ul>
+            <a class="boton" href="https://wa.me/5493492668490?text=Hola%20Codara%2C%20quiero%20consultar%20por%20un%20sistema%20para%20mi%20negocio" target="_blank" rel="noopener" aria-label="Consultar por sistemas a medida">
+              <svg class="icono" aria-hidden="true"><use href="#icono-whatsapp"></use></svg>
+              Consultar
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. CÓMO TRABAJAMOS ========== -->
+    <section class="seccion seccion--clara" id="como-trabajamos">
+      <div class="contenedor">
+        <h2>Cómo trabajamos</h2>
+        <ol class="pasos">
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">1</span>
+            <div class="paso__texto">
+              <h3>Nos contás tu idea</h3>
+              <p>Escribinos por WhatsApp y contanos qué hacés y qué necesitás. No hace falta que sepas de computación.</p>
+            </div>
+          </li>
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">2</span>
+            <div class="paso__texto">
+              <h3>Te pasamos una propuesta</h3>
+              <p>Te decimos qué te conviene, qué incluye y cuánto sale. Vos decidís si avanzamos.</p>
+            </div>
+          </li>
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">3</span>
+            <div class="paso__texto">
+              <h3>La armamos y la vas viendo</h3>
+              <p>Te mostramos los avances para que nos digas qué te gusta y qué cambiarías.</p>
+            </div>
+          </li>
+          <li class="paso">
+            <span class="paso__numero" aria-hidden="true">4</span>
+            <div class="paso__texto">
+              <h3>La publicamos</h3>
+              <p>Queda en internet, lista para que la compartas con tus clientes.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== 5. TRABAJOS ========== -->
+    <section class="seccion" id="trabajos">
+      <div class="contenedor">
+        <h2>Trabajos</h2>
+
+        <!-- Para sumar otro trabajo, copiá y pegá este <article> completo.
+             Cada captura es un link a la imagen: js/main.js la abre en grande -->
+        <article class="trabajo">
+          <div class="trabajo__texto">
+            <h3>Establecimiento Apícola FAS</h3>
+            <p>Página web para un emprendimiento familiar de miel de San Vicente. Muestra cómo trabajan, sus productos, dónde entregan y fotos de las colmenas, con pedidos directos por WhatsApp.</p>
+            <p class="trabajo__ayuda">Tocá una imagen para verla en grande.</p>
+          </div>
+
+          <div class="trabajo__principal">
+            <a class="navegador" href="imagenes/fas-computadora.png" data-ampliar>
+              <span class="navegador__barra" aria-hidden="true"><i></i><i></i><i></i></span>
+              <img src="imagenes/fas-computadora.png" alt="Inicio de la página de Establecimiento Apícola FAS en la computadora: el logo, el título «Miel de nuestras colmenas» y un botón para pedir por WhatsApp" width="1374" height="868" loading="lazy">
+            </a>
+            <a class="telefono" href="imagenes/fas-celular.png" data-ampliar>
+              <img src="imagenes/fas-celular.png" alt="La misma página de Establecimiento Apícola FAS vista en el celular" width="485" height="992" loading="lazy">
+            </a>
+          </div>
+
+          <a class="navegador trabajo__productos" href="imagenes/fas-productos.png" data-ampliar>
+            <span class="navegador__barra" aria-hidden="true"><i></i><i></i><i></i></span>
+            <img src="imagenes/fas-productos.png" alt="Sección de productos de la página: frascos de miel líquida de medio kilo, las localidades donde entregan y fotos de las colmenas" width="1374" height="868" loading="lazy">
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== 6. PREGUNTAS FRECUENTES ========== -->
+    <section class="seccion seccion--clara" id="preguntas">
+      <div class="contenedor preguntas">
+        <h2>Preguntas frecuentes</h2>
+        <div class="preguntas__lista">
+          <details open>
+            <summary>¿Cuánto cuesta?</summary>
+            <p>Depende de lo que necesites. Contanos tu idea por WhatsApp y te pasamos un presupuesto sin compromiso.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto tarda?</summary>
+            <p>Depende del proyecto. Te decimos la fecha estimada junto con el presupuesto.</p>
+          </details>
+          <details>
+            <summary>¿Qué necesito para empezar?</summary>
+            <p>Contarnos qué hacés y qué te gustaría mostrar u ordenar. Si tenés logo, fotos, horarios o una lista de productos, nos sirve. Si te falta algo, igual escribinos y lo vemos.</p>
+          </details>
+          <details>
+            <summary>¿Se ve bien en el celular?</summary>
+            <p>Sí. Las páginas se adaptan al celular, a la tablet y a la computadora.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 7. CONTACTO ========== -->
+    <section class="contacto" id="contacto">
+      <div class="contenedor">
+        <div class="contacto__panel">
+          <div class="contacto__texto">
+            <img src="imagenes/codara-rosa-gema-logo.svg" alt="Codara, desarrollo web y sistemas" width="1400" height="991" loading="lazy">
+            <h2>Contacto</h2>
+            <p>Contanos qué necesitás. Al enviar se abre WhatsApp con tu mensaje ya escrito, así lo revisás antes de mandarlo.</p>
+          </div>
+
+          <!-- El formulario no guarda nada: js/main.js arma el texto y abre WhatsApp.
+               Si JavaScript no carga, igual abre WhatsApp con el mensaje (por eso name="text") -->
+          <form class="formulario" id="formulario" action="https://wa.me/5493492668490" method="get" target="_blank">
+            <div class="campo">
+              <label for="nombre">Tu nombre</label>
+              <input type="text" id="nombre" autocomplete="name" required aria-describedby="error-nombre">
+              <p class="campo__error" id="error-nombre" hidden>Escribí tu nombre.</p>
+            </div>
+            <div class="campo">
+              <label for="negocio">Tu negocio <span>(opcional)</span></label>
+              <input type="text" id="negocio" autocomplete="organization">
+            </div>
+            <div class="campo">
+              <label for="mensaje">Tu mensaje</label>
+              <textarea id="mensaje" name="text" rows="5" required aria-describedby="error-mensaje"></textarea>
+              <p class="campo__error" id="error-mensaje" hidden>Contanos qué necesitás.</p>
+            </div>
+            <button class="boton" type="submit">
+              <svg class="icono" aria-hidden="true"><use href="#icono-whatsapp"></use></svg>
+              Enviar por WhatsApp
+            </button>
+            <p class="formulario__nota">Esta página no guarda tus datos.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 8. PIE ========== -->
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <div class="pie__marca">
+        <img src="imagenes/codara-icono.svg" alt="Codara" width="68" height="57" loading="lazy">
+        <p>San Vicente, Rafaela y zona<br>Santa Fe, Argentina</p>
+      </div>
+      <ul class="pie__redes">
+        <li>
+          <a href="https://www.instagram.com/somoscodara" target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#icono-instagram"></use></svg>
+            Instagram
+          </a>
+        </li>
+        <li>
+          <a href="https://wa.me/5493492668490" target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#icono-whatsapp"></use></svg>
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Visor: muestra en grande la captura que se toca. Lo maneja js/main.js -->
+  <dialog class="visor" id="visor" aria-label="Imagen en grande">
+    <button class="visor__cerrar" type="button" aria-label="Cerrar imagen">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    </button>
+    <div class="visor__marco">
+      <img class="visor__imagen" alt="">
+    </div>
+  </dialog>
+
+</body>
+</html>

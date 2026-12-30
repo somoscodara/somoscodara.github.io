@@ -1,0 +1,21 @@
+# Archivos que no son parte de la página y no se suben a GitHub
+
+# Claves y configuraciones privadas
+.env
+.env.*
+*.key
+*.pem
+
+# Archivos que crean Windows y Mac
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Configuración del editor y de herramientas
+.vscode/
+.claude/
+
+# Temporales
+*.log
+*.tmp
+*.bak
