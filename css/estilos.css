@@ -872,26 +872,42 @@ h3 {
 }
 
 @media (min-width: 960px) {
+  /* Dos columnas que se llenan parejo:
+     izquierda = título + computadora y celular / derecha = texto + productos */
   .trabajo {
-    grid-template-columns: 1.7fr 1fr;
-    gap: 48px;
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    gap: 0 40px;
     padding: 56px 48px 72px;
   }
 
-  .trabajo__principal,
-  .trabajo__productos {
+  /* "contents" hace que el título y los párrafos se ubiquen en la grilla de .trabajo */
+  .trabajo__texto { display: contents; }
+
+  .trabajo__texto h3 {
     grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 28px;
   }
 
-  .trabajo__productos { margin-right: 7%; }
-
-  /* El texto acompaña al costado mientras se recorren las capturas */
-  .trabajo__texto {
-    position: sticky;
-    top: calc(var(--alto-menu) + 32px);
+  .trabajo__texto p {
     grid-column: 2;
     grid-row: 1 / span 2;
-    align-self: start;
+  }
+
+  .trabajo__texto .trabajo__ayuda { grid-row: 3; }
+
+  .trabajo__principal {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+    align-self: end;
+  }
+
+  .trabajo__productos {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: end;
+    margin-top: 32px;
   }
 }
 
