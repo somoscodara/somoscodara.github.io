@@ -33,14 +33,14 @@
   --letra-texto: "Red Hat Display", "Segoe UI", sans-serif;
 
   --alto-menu: 72px;
-  --corte: 40px;            /* tamaño de las esquinas cortadas */
-  --espacio-seccion: 72px;  /* aire arriba y abajo de cada sección */
+  --corte: 32px;            /* tamaño de las esquinas cortadas */
+  --espacio-seccion: 36px;  /* aire arriba y abajo de cada sección */
 }
 
 @media (min-width: 960px) {
   :root {
-    --corte: 72px;
-    --espacio-seccion: 112px;
+    --corte: 56px;
+    --espacio-seccion: 56px;
   }
 }
 
@@ -127,7 +127,7 @@ h1, h2 {
 }
 
 h2 {
-  margin-bottom: 40px;
+  margin-bottom: 20px;
   font-size: clamp(1.5rem, 0.9rem + 2.6vw, 2.75rem);
   line-height: 1.2;
 }
@@ -331,8 +331,8 @@ h3 {
 
 .inicio__fila {
   display: grid;
-  gap: 48px;
-  padding-top: 48px;
+  gap: 28px;
+  padding-top: 32px;
 }
 
 .inicio h1 {
@@ -342,7 +342,7 @@ h3 {
 
 .inicio__texto p {
   max-width: 30ch;
-  margin-block: 24px 32px;
+  margin-block: 16px 24px;
   font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   line-height: 1.45;
 }
@@ -352,7 +352,7 @@ h3 {
   position: relative;
   display: grid;
   justify-items: center;
-  padding-block: 40px 104px; /* abajo queda lugar para el mensaje */
+  padding-block: 24px 88px; /* abajo queda lugar para el mensaje */
 }
 
 /* Gema de fondo: cuatro polígonos que se juntan en un punto central */
@@ -524,7 +524,7 @@ h3 {
 .mensaje {
   position: absolute;
   right: 0;
-  bottom: 20px;
+  bottom: 8px;
   width: 190px;
   padding: 14px 16px 22px;
   background: var(--blanco);
@@ -548,7 +548,7 @@ h3 {
     padding-top: 0;
   }
 
-  .escena { padding-block: 48px 104px; }
+  .escena { padding-block: 32px 88px; }
 
   /* La gema llega hasta el borde derecho de la pantalla */
   .gema {
@@ -564,11 +564,11 @@ h3 {
 /* ---------- 6. Servicios ---------- */
 .servicios {
   display: grid;
-  gap: 20px;
+  gap: 16px;
 }
 
 .servicio {
-  padding: 40px 24px;
+  padding: 28px 20px;
 }
 
 /* Cada panel tiene cortada una esquina distinta, y quedan enfrentadas */
@@ -581,7 +581,7 @@ h3 {
   background: var(--texto);
   color: var(--blanco);
   clip-path: polygon(0 0, 100% 0, 100% 100%, var(--corte) 100%, 0 calc(100% - var(--corte)));
-  padding-bottom: calc(24px + var(--corte));
+  padding-bottom: calc(12px + var(--corte));
 }
 
 .servicio h3 {
@@ -593,12 +593,12 @@ h3 {
 .servicio__bajada {
   max-width: 34ch;
   text-wrap: balance;
-  margin-block: 12px 32px;
+  margin-block: 8px 20px;
 }
 
 .lista {
   display: grid;
-  gap: 20px;
+  gap: 12px;
 }
 
 .lista li {
@@ -629,13 +629,13 @@ h3 {
 }
 
 @media (min-width: 700px) {
-  .servicio { padding: 48px 48px; }
+  .servicio { padding: 36px 40px; }
 }
 
 @media (min-width: 960px) {
   .servicios { grid-template-columns: 1fr 1fr; }
-  .servicio { padding: 64px 56px 88px; }
-  .servicio--oscuro { padding-bottom: 88px; }
+  .servicio { padding: 40px 48px 44px; }
+  .servicio--oscuro { padding-bottom: 44px; }
 }
 
 
@@ -646,7 +646,7 @@ h3 {
   align-items: flex-start;
 }
 
-.servicio .lista { margin-bottom: 32px; }
+.servicio .lista { margin-bottom: 24px; }
 .servicio .boton { margin-top: auto; }
 
 /* Sobre el panel oscuro el botón va en rosa, para que se destaque */
@@ -663,8 +663,8 @@ h3 {
 /* En celular la cinta de números baja; en computadora va hacia la derecha */
 .paso {
   display: grid;
-  grid-template-columns: 60px 1fr;
-  gap: 20px;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
 }
 
 .paso__numero {
@@ -689,8 +689,8 @@ h3 {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 50% 100%, 0 calc(100% - 18px));
 }
 
-.paso__texto { padding-block: 16px 36px; }
-.paso__texto p { max-width: 48ch; margin-top: 8px; }
+.paso__texto { padding-block: 6px 20px; }
+.paso__texto p { max-width: 48ch; margin-top: 4px; }
 
 @media (min-width: 960px) {
   .pasos {
@@ -701,11 +701,11 @@ h3 {
   .paso {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
-    gap: 28px;
+    gap: 16px;
   }
 
   .paso__numero {
-    height: 88px;
+    height: 72px;
     margin: 0 -22px 0 0;
     font-size: 2.25rem;
     clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 0 100%, 30px 50%);
@@ -724,8 +724,8 @@ h3 {
 /* ---------- 8. Trabajos ---------- */
 .trabajo {
   display: grid;
-  gap: 32px;
-  padding: 32px 16px calc(24px + var(--corte));
+  gap: 20px;
+  padding: 24px 16px calc(8px + var(--corte));
   background: var(--fondo-claro);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%, 0 100%);
 }
@@ -737,15 +737,15 @@ h3 {
 }
 
 .trabajo__ayuda {
-  margin-top: 16px;
+  margin-top: 8px;
   color: var(--violeta);
   font-weight: 600;
 }
 
-/* Captura de computadora y de celular. En celular van una debajo de la otra */
+/* Captura de computadora, con el teléfono superpuesto en la esquina de abajo */
 .trabajo__principal {
-  display: grid;
-  gap: 32px;
+  position: relative;
+  padding: 0 7% 40px 0;
 }
 
 /* Marco de navegador */
@@ -781,12 +781,13 @@ h3 {
 
 /* Marco de teléfono */
 .telefono {
+  position: absolute;
+  right: 0;
+  bottom: 0;
   display: block;
-  width: 62%;
-  max-width: 240px;
-  margin-inline: auto;
-  padding: 7px;
-  border-radius: 24px;
+  width: 29%;
+  padding: 5px;
+  border-radius: 16px;
   background: var(--texto);
   box-shadow: 0 16px 32px rgb(58 29 92 / 0.35);
   cursor: zoom-in;
@@ -794,7 +795,7 @@ h3 {
 
 .telefono img {
   width: 100%;
-  border-radius: 17px;
+  border-radius: 11px;
 }
 
 /* Visor: la captura en grande sobre fondo oscuro */
@@ -854,21 +855,15 @@ h3 {
 }
 
 @media (min-width: 700px) {
-  .trabajo { padding: 48px 40px calc(24px + var(--corte)); }
-
-  /* El teléfono se superpone a la esquina del navegador */
-  .trabajo__principal {
-    display: block;
-    position: relative;
-    padding: 0 7% 56px 0;
-  }
+  .trabajo { padding: 32px 32px calc(8px + var(--corte)); }
 
   .telefono {
-    position: absolute;
-    right: 0;
-    bottom: 0;
     width: 23%;
+    padding: 7px;
+    border-radius: 24px;
   }
+
+  .telefono img { border-radius: 17px; }
 }
 
 @media (min-width: 960px) {
@@ -878,7 +873,7 @@ h3 {
     grid-template-columns: 1.35fr 1fr;
     grid-template-rows: auto auto auto 1fr;
     gap: 0 40px;
-    padding: 56px 48px 72px;
+    padding: 36px 40px 44px;
   }
 
   /* "contents" hace que el título y los párrafos se ubiquen en la grilla de .trabajo */
@@ -887,7 +882,7 @@ h3 {
   .trabajo__texto h3 {
     grid-column: 1;
     grid-row: 1;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
 
   .trabajo__texto p {
@@ -907,7 +902,7 @@ h3 {
     grid-column: 2;
     grid-row: 4;
     align-self: end;
-    margin-top: 32px;
+    margin-top: 20px;
   }
 }
 
@@ -922,7 +917,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding-block: 20px;
+  padding-block: 13px;
   font-size: 1.25rem;
   font-weight: 800;
   line-height: 1.3;
@@ -953,7 +948,7 @@ h3 {
 
 .preguntas details p {
   max-width: 60ch;
-  padding-bottom: 24px;
+  padding-bottom: 16px;
 }
 
 @media (min-width: 960px) {
@@ -964,7 +959,7 @@ h3 {
   }
 
   .preguntas h2 { font-size: 2.25rem; }
-  .preguntas__lista { margin-top: -20px; }
+  .preguntas__lista { margin-top: -13px; }
 }
 
 
@@ -976,8 +971,8 @@ h3 {
 
 .contacto__panel {
   display: grid;
-  gap: 32px;
-  padding: 40px 20px calc(24px + var(--corte));
+  gap: 20px;
+  padding: 28px 20px calc(4px + var(--corte));
   background: var(--blanco);
   clip-path: polygon(
     var(--corte) 0, 100% 0,
@@ -986,16 +981,11 @@ h3 {
   );
 }
 
-.contacto__texto img {
-  width: 180px;
-  margin-bottom: 32px;
-}
-
-.contacto__texto h2 { margin-bottom: 16px; }
+.contacto__texto h2 { margin-bottom: 12px; }
 
 .formulario {
   display: grid;
-  gap: 20px;
+  gap: 14px;
 }
 
 .campo label {
@@ -1010,7 +1000,7 @@ h3 {
 .campo textarea {
   display: block;
   width: 100%;
-  padding: 14px 16px;
+  padding: 11px 14px;
   border: 2px solid var(--violeta);
   border-radius: 0;
   background: var(--blanco);
@@ -1039,30 +1029,25 @@ h3 {
 .formulario__nota { font-size: 1rem; }
 
 @media (min-width: 700px) {
-  .contacto__panel { padding: 56px 48px 64px; }
+  .contacto__panel { padding: 36px 40px 40px; }
   .formulario .boton { justify-self: start; }
 }
 
 @media (min-width: 960px) {
   .contacto__panel {
     grid-template-columns: 1fr 1.2fr;
-    gap: 72px;
-    padding: 80px 72px;
-  }
-
-  .contacto__texto img {
-    width: 240px;
-    margin-bottom: 48px;
+    gap: 56px;
+    padding: 40px 48px;
   }
 }
 
 
 /* ---------- 11. Pie ---------- */
-.pie { padding-block: 40px; }
+.pie { padding-block: 24px; }
 
 .pie__fila {
   display: grid;
-  gap: 24px;
+  gap: 12px;
 }
 
 .pie__marca {
