@@ -7,6 +7,7 @@
     3. Piezas que se repiten (botón, íconos, títulos)
     4. Menú fijo
     5. Inicio e ilustración del celular
+       (y "Por qué tener una página web")
     6. Servicios
     7. Cómo trabajamos
     8. Trabajos
@@ -564,6 +565,45 @@ h3 {
 }
 
 
+/* ---------- Por qué tener una página web ---------- */
+.motivos {
+  background: var(--texto);
+  color: var(--blanco);
+}
+
+.motivos__lista {
+  display: grid;
+  gap: 20px;
+}
+
+/* Barrita de color con la punta cortada, como las del logo */
+.motivos__lista li::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 8px;
+  margin-bottom: 10px;
+  background: var(--color-motivo);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.motivos__lista li:nth-child(1) { --color-motivo: var(--rosa); }
+.motivos__lista li:nth-child(2) { --color-motivo: var(--lila); }
+.motivos__lista li:nth-child(3) { --color-motivo: var(--blanco); }
+
+.motivos__lista p {
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+@media (min-width: 700px) {
+  .motivos__lista {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+
 /* ---------- 6. Servicios ---------- */
 .servicios {
   display: grid;
@@ -637,6 +677,26 @@ h3 {
 
 @media (min-width: 960px) {
   .servicios { grid-template-columns: 1fr 1fr; }
+
+  /* "Páginas web" tiene menos texto que "Sistemas": sus puntos se reparten
+     en renglones iguales para llenar el alto de la tarjeta */
+  .servicio--claro .lista {
+    flex: 1;
+    grid-auto-rows: 1fr;
+    gap: 0;
+    width: 100%;
+  }
+
+  .servicio--claro .lista li {
+    display: flex;
+    align-items: center;
+    border-top: 2px solid rgb(124 69 224 / 0.25);
+  }
+
+  .servicio--claro .lista li:last-child { border-bottom: 2px solid rgb(124 69 224 / 0.25); }
+
+  .servicio--claro .lista li::before { top: calc(50% - 5px); }
+
   .servicio { padding: 40px 48px 44px; }
   .servicio--oscuro { padding-bottom: 44px; }
 }
