@@ -7,7 +7,7 @@
     3. Piezas que se repiten (botón, íconos, títulos)
     4. Menú fijo
     5. Inicio e ilustración del celular
-       (y "Qué cambia con una página web")
+       (y la comparación entre redes y página web)
     6. Servicios
     7. Cómo trabajamos
     8. Trabajos
@@ -590,46 +590,55 @@ h3 {
 }
 
 
-/* ---------- Qué cambia con una página web ---------- */
+/* ---------- Redes y página web ---------- */
 /* Sin espacio abajo: Servicios también es blanca y ya trae el suyo */
-.cambio { padding-bottom: 0; }
+.comparacion { padding-bottom: 0; }
 
 /* Dos paneles pegados. En celular van uno debajo del otro */
-.cambio__paneles { display: grid; }
+.comparacion__paneles { display: grid; }
 
-.cambio__panel { padding: 24px 20px; }
+.comparacion__panel { padding: 24px 20px; }
 
-.cambio__panel--sin {
+.comparacion__panel--redes {
   background: #EFEAF4;
   color: #5B4A70;
 }
 
-.cambio__panel--con {
+.comparacion__panel--pagina {
   padding-block: 32px 40px;
   background: var(--violeta);
   color: var(--blanco);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%, 0 100%);
 }
 
-.cambio__panel--con h3 { font-size: 1.625rem; }
+.comparacion__panel--pagina h3 { font-size: 1.625rem; }
 
-.cambio__panel ul {
+.comparacion__panel ul {
   display: grid;
   gap: 12px;
   margin-top: 16px;
 }
 
-.cambio__panel li {
+.comparacion__panel li {
   position: relative;
   padding-left: 32px;
   line-height: 1.45;
 }
 
-.cambio__panel--con li { font-weight: 600; }
+.comparacion__panel--pagina li { font-weight: 600; }
+
+.comparacion__cierre {
+  max-width: 52ch;
+  margin-top: 20px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+}
 
 /* Cruz: dos rayitas giradas, una para cada lado */
-.cambio__panel--sin li::before,
-.cambio__panel--sin li::after {
+.comparacion__panel--redes li::before,
+.comparacion__panel--redes li::after {
   content: "";
   position: absolute;
   top: 12px;
@@ -640,10 +649,10 @@ h3 {
   transform: rotate(45deg);
 }
 
-.cambio__panel--sin li::after { transform: rotate(-45deg); }
+.comparacion__panel--redes li::after { transform: rotate(-45deg); }
 
 /* Tilde: dos bordes de un rectángulo, girados */
-.cambio__panel--con li::before {
+.comparacion__panel--pagina li::before {
   content: "";
   position: absolute;
   top: 3px;
@@ -656,13 +665,20 @@ h3 {
 }
 
 @media (min-width: 700px) {
-  .cambio__paneles {
-    grid-template-columns: 1fr 1.15fr;
-    align-items: center; /* el violeta es más alto y sobresale arriba y abajo */
+  .comparacion__paneles { grid-template-columns: 1fr 1.15fr; }
+
+  .comparacion__panel {
+    align-content: center;
+    padding: 28px 32px;
   }
 
-  .cambio__panel { padding: 28px 32px; }
-  .cambio__panel--con { padding: 44px 40px 48px; }
+  /* El gris deja un margen, así el violeta siempre sobresale arriba y abajo */
+  .comparacion__panel--redes { margin-block: 18px; }
+  .comparacion__panel--pagina { padding: 40px; }
+}
+
+@media (min-width: 960px) {
+  .comparacion__cierre { max-width: none; }
 }
 
 
