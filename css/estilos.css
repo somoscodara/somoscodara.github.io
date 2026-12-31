@@ -501,39 +501,6 @@ h3 {
   clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
 }
 
-/* Recuadro "Visitas a tu página": texto a la izquierda y barritas a la derecha */
-.visitas {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 46px;
-  padding: 6px 10px;
-  background: var(--fondo-claro);
-}
-
-.visitas b { flex: 1; }
-
-.visitas__barras {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 100%;
-}
-
-.visitas__barras i {
-  width: 10px;
-  height: var(--alto-barra);
-  background: var(--color-barra);
-}
-
-.visitas__barras i:nth-child(1) { --alto-barra: 20%;  --color-barra: var(--lila); }
-.visitas__barras i:nth-child(2) { --alto-barra: 32%;  --color-barra: var(--lila); }
-.visitas__barras i:nth-child(3) { --alto-barra: 44%;  --color-barra: var(--lila); }
-.visitas__barras i:nth-child(4) { --alto-barra: 56%;  --color-barra: var(--violeta); }
-.visitas__barras i:nth-child(5) { --alto-barra: 70%;  --color-barra: var(--violeta); }
-.visitas__barras i:nth-child(6) { --alto-barra: 84%;  --color-barra: var(--violeta); }
-.visitas__barras i:nth-child(7) { --alto-barra: 100%; --color-barra: var(--rosa); }
-
 .pantalla__boton {
   display: flex;
   align-items: center;
@@ -1221,7 +1188,6 @@ h3 {
   .pieza:nth-child(3) { animation-delay: 0.6s; }
   .pieza:nth-child(4) { animation-delay: 0.75s; }
   .pieza:nth-child(5) { animation-delay: 0.9s; }
-  .pieza:nth-child(6) { animation-delay: 1.05s; }
 
   /* Y al final llega el mensaje del cliente */
   .mensaje { animation: aparecer 0.5s ease-out 1.9s both; }
