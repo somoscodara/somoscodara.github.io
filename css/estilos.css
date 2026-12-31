@@ -7,7 +7,7 @@
     3. Piezas que se repiten (botón, íconos, títulos)
     4. Menú fijo
     5. Inicio e ilustración del celular
-       (y "Por qué tener una página web")
+       (y "Qué cambia con una página web")
     6. Servicios
     7. Cómo trabajamos
     8. Trabajos
@@ -590,42 +590,79 @@ h3 {
 }
 
 
-/* ---------- Por qué tener una página web ---------- */
-.motivos {
-  background: var(--texto);
+/* ---------- Qué cambia con una página web ---------- */
+/* Sin espacio abajo: Servicios también es blanca y ya trae el suyo */
+.cambio { padding-bottom: 0; }
+
+/* Dos paneles pegados. En celular van uno debajo del otro */
+.cambio__paneles { display: grid; }
+
+.cambio__panel { padding: 24px 20px; }
+
+.cambio__panel--sin {
+  background: #EFEAF4;
+  color: #5B4A70;
+}
+
+.cambio__panel--con {
+  padding-block: 32px 40px;
+  background: var(--violeta);
   color: var(--blanco);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%, 0 100%);
 }
 
-.motivos__lista {
+.cambio__panel--con h3 { font-size: 1.625rem; }
+
+.cambio__panel ul {
   display: grid;
-  gap: 20px;
+  gap: 12px;
+  margin-top: 16px;
 }
 
-/* Barrita de color con la punta cortada, como las del logo */
-.motivos__lista li::before {
+.cambio__panel li {
+  position: relative;
+  padding-left: 32px;
+  line-height: 1.45;
+}
+
+.cambio__panel--con li { font-weight: 600; }
+
+/* Cruz: dos rayitas giradas, una para cada lado */
+.cambio__panel--sin li::before,
+.cambio__panel--sin li::after {
   content: "";
-  display: block;
-  width: 56px;
-  height: 8px;
-  margin-bottom: 10px;
-  background: var(--color-motivo);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 18px;
+  height: 3px;
+  background: #7F7391;
+  transform: rotate(45deg);
 }
 
-.motivos__lista li:nth-child(1) { --color-motivo: var(--rosa); }
-.motivos__lista li:nth-child(2) { --color-motivo: var(--lila); }
-.motivos__lista li:nth-child(3) { --color-motivo: var(--blanco); }
+.cambio__panel--sin li::after { transform: rotate(-45deg); }
 
-.motivos__lista p {
-  margin-top: 4px;
-  line-height: 1.5;
+/* Tilde: dos bordes de un rectángulo, girados */
+.cambio__panel--con li::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  width: 9px;
+  height: 17px;
+  border: solid var(--blanco);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
 }
 
 @media (min-width: 700px) {
-  .motivos__lista {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+  .cambio__paneles {
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center; /* el violeta es más alto y sobresale arriba y abajo */
   }
+
+  .cambio__panel { padding: 28px 32px; }
+  .cambio__panel--con { padding: 44px 40px 48px; }
 }
 
 
