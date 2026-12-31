@@ -627,15 +627,6 @@ h3 {
 
 .comparacion__panel--pagina li { font-weight: 600; }
 
-.comparacion__cierre {
-  max-width: 52ch;
-  margin-top: 20px;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.45;
-  text-wrap: balance;
-}
-
 /* Cruz: dos rayitas giradas, una para cada lado */
 .comparacion__panel--redes li::before,
 .comparacion__panel--redes li::after {
@@ -675,10 +666,6 @@ h3 {
   /* El gris deja un margen, así el violeta siempre sobresale arriba y abajo */
   .comparacion__panel--redes { margin-block: 18px; }
   .comparacion__panel--pagina { padding: 40px; }
-}
-
-@media (min-width: 960px) {
-  .comparacion__cierre { max-width: none; }
 }
 
 
