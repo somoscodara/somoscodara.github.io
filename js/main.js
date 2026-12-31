@@ -1,5 +1,5 @@
 /* ==========================================================
-   CODARA - Comportamiento de la página
+   CODUBIT - Comportamiento de la página
 
    1. Menú hamburguesa
    2. Formulario que abre WhatsApp
@@ -73,7 +73,7 @@ function armarTexto() {
   const negocio = campoNegocio.value.trim();
   const mensaje = campoMensaje.value.trim();
 
-  let texto = "¡Hola, Codara! Soy " + nombre + ".";
+  let texto = "¡Hola, Codubit! Soy " + nombre + ".";
   if (negocio) texto += "\nNegocio o institución: " + negocio;
   texto += "\n\n" + mensaje;
   return texto;
