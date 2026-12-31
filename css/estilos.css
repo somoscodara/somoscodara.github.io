@@ -337,7 +337,7 @@ h3 {
 }
 
 .inicio h1 {
-  font-size: clamp(2rem, 1.1rem + 4vw, 4rem);
+  font-size: clamp(1.75rem, 1.1rem + 4vw, 4rem);
   line-height: 1.12;
 }
 
@@ -575,7 +575,7 @@ h3 {
   }
 
   /* Ajustado al ancho de su columna, para que el título entre en dos renglones */
-  .inicio h1 { font-size: min(0.5rem + 4.4vw, 4rem); }
+  .inicio h1 { font-size: min(5vw, 3.875rem); }
 
   .escena { padding-block: 32px 88px; }
 
